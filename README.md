@@ -1,8 +1,8 @@
 
-Project Purpose
+# **Project Purpose**
 This project is a multi-page website developed for Baeshake Cafe in Sungai Petani, Kedah, as part of our group project. It presents the cafe's background, menu offerings, ordering process, contact and location details, and promotions, using a consistent visual identity and responsive layout.
 
-Team
+## **Team**
 Iqlima Mirza binti Ya'acob (2024227224) – Digital Menu and Features
 Nur Alya Batrisyia binti Zul Izhar (2024680498) – Homepage, About, and Sitemap
 Nur Damia Zayana binti Zulkifli (2024438742) – Contact Us and Testing Summary

@@ -22,7 +22,7 @@ Introduces Baeshake Cafe and provides a quick overview of the branch, operating 
 - promotions.html: Gives information on discounts and vouchers through an organized table.
 - contact.html: Provides the Sungai Petani address, daily operating hours, a clickable phone link and clickable Instagram link, an embedded Google Map, also a message inquiry form.
 
-# **Known Limitations**
+## **Known Limitations**
 - The contact inquiry form does not connect to a live backend server or database to store or email submitted messages same goes for the Digital Menu.
 - Some placeholder or sample items or pricing details may be updated as final menu and content assets are confirmed.
 - Embedded third-party map rendering and external social media links require an active internet connection.

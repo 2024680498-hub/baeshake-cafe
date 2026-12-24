@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baeshake Cafe | Promotions</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    
+   /* Baeshake Cafe Original Color Palette */
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fcf9f5;
+      color: #23201e;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #fcf9f5;
+      border-bottom: 1px solid #ead8d3;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #23201e;
+      text-decoration: none;
+      margin: 0;
+      font-weight: bold;
+    }
+
+    nav a:hover, nav a.active {
+      color: #c84b31;
+    }
+
+    /* Dropdown Menu Styles */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none !important;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #ffffff;
+      min-width: 170px;
+      border: 1px solid #ead8d3;
+      border-radius: 8px;
+      box-shadow: 0 8px 16px rgba(35, 32, 30, 0.12);
+      z-index: 999;
+      text-align: left;
+      padding: 6px 0;
+    }
+
+    .dropdown-content a {
+      color: #5c5552;
+      padding: 10px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: normal;
+      font-size: 14px;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #fcf9f5;
+      color: #c84b31;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block !important;
+    }
+
+    /* =========================================
+           POP-UP POSTER (MODAL) STYLES
+       ========================================= */
+    .popup-overlay {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(35, 32, 30, 0.75);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .popup-poster {
+      background-color: #fcf9f5;
+      border: 2px solid #23201e;
+      border-radius: 20px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      padding: 25px;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #23201e;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    .close-btn:hover {
+      color: #c84b31;
+    }
+
+    .poster-img {
+      width: 100%;
+      height: auto; 
+      max-height: 250px; 
+      object-fit: contain; 
+      border-radius: 12px;
+      border: 1px solid #ead8d3;
+      margin: 10px 0 12px;
+      background-color: #ffffff;
+    }
+
+    .poster-tag {
+      background-color: #c84b31;
+      color: #ffffff;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+                  MAIN PAGE CONTENT
+       ========================================= */
+    main {
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .title-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .eyebrow {
+      color: #c84b31;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .pill-title {
+      display: inline-block;
+      font-family: Georgia, "Times New Roman", serif;
+      border: 1.5px solid #23201e;
+      border-radius: 50px;
+      padding: 10px 30px;
+      margin: 10px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border: 1px solid #ead8d3;
+      margin-bottom: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ead8d3;
+      padding: 15px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #c84b31;
+      color: #ffffff;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    img.dish-img {
+      border-radius: 10px;
+      border: 1px solid #ead8d3;
+      object-fit: cover;
+    }
+
+    /* Copy Code Button */
+    .action-btn {
+      background-color: #c84b31;
+      color: #ffffff;
+      border: 2px solid #c84b31;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      display: inline-block;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .action-btn:hover {
+      background-color: #a73a23;
+      border-color: #a73a23;
+    }
+
+    /* Dedicated Order Now Button (Below Table) */
+    .order-now-wrapper {
+      text-align: center;
+      margin: 10px 0 40px;
+    }
+
+    .order-btn {
+      background-color: #c84b31;
+      color: #ffffff;
+      border: 2px solid #c84b31;
+      padding: 13px 36px;
+      border-radius: 50px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      transition: 0.2s;
+    }
+
+    .order-btn:hover {
+      background-color: #a73a23;
+      border-color: #a73a23;
+      color: #ffffff;
+    }
+
+    .terms-card {
+      background-color: #ffffff;
+      border: 1px solid #ead8d3;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    footer {
+      background-color: #23201e;
+      color: #ffffff;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #f28b75;
+    }
+    .table-scroll { 
+	overflow-x: auto; 
+    }
+
+    .title-section p { 
+    margin-left: auto; margin-right: auto;
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- POP-UP POSTER (Appears automatically on page load) -->
+  <div id="promoPopup" class="popup-overlay">
+    <div class="popup-poster">
+      <button type="button" class="close-btn" onclick="closePoster()" aria-label="Close popup">&times;</button>
+      <span class="poster-tag">Limited Time Promo!</span>
+      <h2 style="font-family: Georgia, serif; margin: 12px 0 5px;">K-Street Feast Deal</h2>
+      <img src="images/POSTER.jpeg" alt="Baeshake Cafe Promo Poster" class="poster-img">
+      <p style="font-size: 14px; color: #5c5552; margin-bottom: 18px;">
+        Enjoy our Special Deals &amp; Offers at Sungai Petani outlets! Show promo code at the counter.
+      </p>
+      <button type="button" class="action-btn" onclick="closePoster()">View Promotions</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+
+      <div class="dropdown">
+        <a href="order.html" class="dropbtn">Order ▾</a>
+        <div class="dropdown-content">
+          <a href="digitalmenu.html">Digital Menu</a>
+          <a href="order.html">How to Order</a>
+        </div>
+      </div>
+
+      <a href="promotions.html" class="active">Promotions</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+
+  <main>
+    <div class="title-section">
+      <p class="eyebrow">Promotions</p>
+      <h1 class="pill-title">Special Deals &amp; Offers</h1>
+      <p>Please order online by clicking the Order Now button and paste this code at checkout to redeem your discount.</p>
+    </div>
+
+    <!-- Promotions List Table -->
+    <div class="table-scroll">
+    <table>
+      <tr>
+        <th>Dish Photo</th>
+        <th>Promotion Details</th>
+        <th>Promo Code</th>
+        <th>Action</th>
+      </tr>
+      <tr>
+        <td>
+          <img src="images/BAELUNCH.jpg" alt="Sundubu Jjigae Lunch Set" style="width:140px;height:100px;" class="dish-img">
+        </td>
+        <td>
+          <h3>Weekday Lunch Set — RM24.90</h3>
+          <p>Beef soft tofu stew with steamed rice, kimchi, fried seaweed rolls, and an iced drink (Peach Tea) (12 pm – 3 pm).</p>
+        </td>
+        <td><b>BAELUNCH</b></td>
+        <td>
+          <button type="button" class="action-btn" onclick="claimPromo('BAELUNCH')">Copy Code</button>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="images/BAEFEAST15.jpg" alt="Tteokbokki Sharing Bundle" style="width:140px;height:100px;" class="dish-img">
+        </td>
+        <td>
+          <h3>15% OFF K-Street Feast (2 Pax)</h3>
+          <p>2x Tteokbokki (Krimy Robokki), 6pcs of chicken mandu, and 2x Baeshake drinks (Peach Tea).</p>
+        </td>
+        <td><b>BAEFEAST15</b></td>
+        <td>
+          <button type="button" class="action-btn" onclick="claimPromo('BAEFEAST15')">Copy Code</button>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="images/STUDENT10.jpg" alt="Snowy Fries Spicy Student Promo" style="width:140px;height:100px;" class="dish-img">
+        </td>
+        <td>
+          <h3>10% OFF Student Special</h3>
+	  <p>(Snowy Fries Spicy with Peach Tea drink)</p>
+          <p>Show your valid student matric card at the counter before payment at Sungai Petani.</p>
+        </td>
+        <td><b>STUDENT10</b></td>
+        <td>
+          <button type="button" class="action-btn" onclick="claimPromo('STUDENT10')">Copy Code</button>
+        </td>
+      </tr>
+    </table>
+    </div>
+
+    <!-- DEDICATED ORDER NOW BUTTON (Placed below the promotions table) -->
+    <div class="order-now-wrapper">
+      <a href="digitalmenu.html" class="order-btn">Order Now</a>
+    </div>
+
+    <!-- Terms & Conditions -->
+    <section class="terms-card">
+      <h2>Terms &amp; Conditions</h2>
+      <ul>
+        <li>Enter the promo code at checkout when placing your online order to redeem the discount.</li>
+        <li>Only one (1) promo code is allowed per receipt or table.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>Baeshake Cafe</b> — Korean comfort food and desserts in Sungai Petani</p>
+    <p>Open every day: 12 pm – 10 pm | <a href="contact.html">Contact Us</a></p>
+  </footer>
+
+  <!-- JavaScript for Pop-up Poster & Copy Code -->
+  <script>
+    function closePoster() {
+      document.getElementById("promoPopup").style.display = "none";
+    }
+
+        function claimPromo(code) {
+      navigator.clipboard.writeText(code);
+      if (code === "STUDENT10") {
+        alert("Promo code copied: " + code + "\nPlease show your valid student matric card at the counter before payment.");
+      } else {
+        alert("Promo code copied: " + code + "\nPaste this code at checkout when placing your online order to redeem the discount.");
+      }
+    }
+  </script>
+
+  <script src="navigationbar.js">
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- HEAD -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Baeshake Cafe Sungai Petani serves halal Korean comfort food and desserts. Open daily, 12 pm to 10 pm." />
+  <title>Baeshake Cafe Sungai Petani | Home</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-cream: #fcf9f5;
+      --bg-white: #ffffff;
+      --accent: #c84b31;
+      --accent-hover: #a73a23;
+      --ink-dark: #23201e;
+      --ink-muted: #5c5552;
+      --border-soft: #ead8d3;
+      --shadow-soft: 0 10px 28px rgba(35, 32, 30, 0.06);
+    }
+
+    /* ===== BASE ===== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Poppins", Verdana, Arial, sans-serif; font-size: 17px; line-height: 1.65; color: var(--ink-dark); background: var(--bg-cream); }
+    img { max-width: 100%; height: auto; display: block; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0 0 10px; }
+    h1 { font-size: clamp(2rem, 6vw, 3.4rem); }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+    h3 { font-size: 1.2rem; }
+    p { margin: 0 0 14px; max-width: 65ch; }
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-hover); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    .section { padding: 72px 0; }
+    .section-white { background: var(--bg-white); }
+    .muted { color: var(--ink-muted); }
+    .skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: 10px 16px; z-index: 100; }
+    .skip-link:focus { left: 0; color: #fff; }
+
+    /* ===== NAVBAR ===== */
+    .site-header { 
+background: var(--bg-white); border-bottom: 1px solid var(--border-soft); position: sticky; top: 0; z-index: 50; }
+    .topnav { display: flex; flex-wrap: wrap; align-items: center; width: min(1100px, 96%); margin: 0 auto; }
+    .topnav a, .dropbtn { display: block; padding: 10px 18px; margin: 8px 2px; border: none; border-radius: 999px; background: none; font-family: inherit; font-size: 16px; color: var(--ink-dark); text-decoration: none; cursor: pointer; }
+    .topnav a.logo { margin: 0 auto 0 0; padding: 10px 0; border-radius: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.5rem; font-weight: bold; }
+    .topnav a.logo span { color: var(--accent); }
+    .topnav a.logo:hover { background: none; }
+    .topnav a:hover, .dropbtn:hover, .dropdown:hover .dropbtn { background: var(--bg-cream); color: var(--accent-hover); }
+    .topnav a.active, .dropbtn.active { background: var(--accent); color: #fff; }
+    .dropdown { position: relative; }
+    .dropdown-content { display: none; position: absolute; left: 0; top: 100%; min-width: 190px; background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-soft); z-index: 60; }
+    .dropdown-content a { margin: 0; padding: 12px 18px; border-radius: 0; }
+    .dropdown:hover .dropdown-content, .dropdown.show .dropdown-content { display: block; }
+    .topnav .icon { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 6px; font-size: 22px; padding: 4px 12px; margin: 8px 0; cursor: pointer; color: var(--ink-dark); }
+
+    /* ===== BUTTONS ===== */
+    .btn { display: inline-block; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: bold; border: 2px solid var(--accent); box-shadow: 0 6px 16px rgba(200, 75, 49, 0.28); }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--accent); box-shadow: none; }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+    .btn-ghost { background: transparent; color: #fff; border-color: #fff; box-shadow: none; }
+    .btn-ghost:hover { background: #fff; color: var(--ink-dark); border-color: #fff; }
+    .btn-light { background: #fff; color: var(--accent-hover); border-color: #fff; box-shadow: none; }
+    .btn-light:hover { background: var(--ink-dark); border-color: var(--ink-dark); color: #fff; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+    /* ===== HERO (homepage) ===== */
+    .hero-full { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: #fff; background: url("images/hero-sign.jpg") center / cover no-repeat, var(--ink-dark); }
+    .hero-full::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(35,32,30,0.78) 0%, rgba(35,32,30,0.45) 55%, rgba(35,32,30,0.2) 100%); }
+    .hero-full .container { position: relative; padding: 110px 0 60px; }
+    .hero-full h1 { font-size: clamp(2.4rem, 7vw, 4.4rem); letter-spacing: -1px; max-width: 14ch; }
+    .hero-full p { color: #fff; }
+    .hero-hours { color: #f3ece8; }
+    .badge { display: inline-block; background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: 999px; padding: 4px 14px; font-size: 14px; color: var(--ink-muted); margin-bottom: 14px; }
+    .hero-full .badge { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    /* Transparent navbar on homepage only */
+    .home .site-header { position: absolute; left: 0; right: 0; top: 0; background: linear-gradient(rgba(35,32,30,0.75), rgba(35,32,30,0)); border-bottom: none; }
+    .home .topnav a, .home .dropbtn { color: #fff; }
+    .home .topnav a:hover, .home .dropbtn:hover, .home .dropdown:hover .dropbtn { background: rgba(255,255,255,0.18); color: #fff; }
+    .home .topnav a.active, .home .dropbtn.active { background: var(--accent); color: #fff; }
+    .home .dropdown-content a { color: var(--ink-dark); }
+    .home .dropdown-content a:hover { background: var(--bg-cream); color: var(--accent-hover); }
+    .home .topnav .icon { color: #fff; border-color: rgba(255,255,255,0.6); }
+
+    /* ===== PROMO BANNER ===== */
+    .promo-banner { background: var(--accent); color: #fff; padding: 40px 0; }
+    .promo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .promo-head h2 { margin: 0; color: #fff; }
+    .promo-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .promo-list li { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.45); border-radius: 14px; padding: 16px 18px; }
+    .promo-list strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+    .promo-list span { font-size: 0.95rem; }
+    .promo-note { margin: 18px 0 0; font-size: 14px; color: #fff; opacity: 0.9; max-width: none; }
+
+    /* ===== CARDS ===== */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-top: 28px; }
+    .card { background: var(--bg-white); border: 1px solid var(--border-soft); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-soft); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(35,32,30,0.12); }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--border-soft); transition: transform .4s ease; }
+    .card:hover img { transform: scale(1.04); }
+    .card-body { padding: 18px 20px 22px; }
+    .card-body p { margin: 0 0 8px; color: var(--ink-muted); }
+    .card-body h3 { margin: 0; text-align: center; }
+    .card-body h3:not(:only-child) { text-align: left; margin-bottom: 8px; }
+
+    /* ===== INFO / TABLE ===== */
+    .section h2 { position: relative; padding-bottom: 12px; margin-bottom: 18px; }
+    .section h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 4px; background: var(--accent); }
+    .info-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin: 0; }
+    .info-strip div { border-left: 4px solid var(--accent); padding-left: 14px; }
+    .info-strip dt { font-weight: bold; }
+    .info-strip dd { margin: 0; color: var(--ink-muted); }
+    .table-wrap { overflow-x: auto; margin-top: 20px; }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-white); min-width: 480px; }
+    th, td { text-align: left; padding: 12px 14px; border: 1px solid var(--border-soft); vertical-align: top; }
+    th { background: var(--bg-cream); }
+
+    /* ===== FOOTER ===== */
+    .site-footer { background: var(--ink-dark); color: #f3ece8; padding: 44px 0 20px; }
+    .site-footer a { color: #f3ece8; }
+    .site-footer a:hover { color: #fff; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+    .footer-grid h2 { font-size: 1.1rem; color: #fff; }
+    .footer-grid h2::after { display: none; }
+    .footer-grid ul { list-style: none; padding: 0; margin: 0; }
+    .footer-grid li { margin-bottom: 6px; }
+    .footer-note { border-top: 1px solid #4a4440; margin-top: 28px; padding-top: 14px; font-size: 14px; color: #cfc6c1; }
+    .footer-note p { max-width: none; margin-bottom: 4px; }
+
+    /* ===== MOBILE ===== */
+    @media screen and (max-width: 700px) {
+      .topnav > a:not(.logo), .topnav > .dropdown { display: none; }
+      .topnav .icon { display: block; }
+      .topnav.responsive > a:not(.logo), .topnav.responsive > .dropdown { display: block; width: 100%; }
+      .topnav.responsive > a, .topnav.responsive .dropbtn { text-align: left; width: 100%; border-radius: 12px; margin: 4px 0; }
+      .dropdown:hover .dropdown-content { display: none; }
+      .dropdown.show .dropdown-content { display: block; }
+      .dropdown-content { position: static; border: none; box-shadow: none; border-radius: 0; background: var(--bg-cream); }
+      .dropdown-content a { padding-left: 32px; }
+      .home .topnav.responsive { background: var(--ink-dark); }
+      .home .dropdown-content { background: rgba(255,255,255,0.08); }
+      .home .dropdown-content a { color: #fff; }
+      .home .dropdown-content a:hover { background: rgba(255,255,255,0.18); color: #fff; }
+      .hero-full { min-height: 90vh; }
+      .hero-full::before { background: rgba(35,32,30,0.6); }
+      .hero-full .container { padding: 100px 0 48px; }
+      .section { padding: 44px 0; }
+      .btn-row .btn, .promo-head .btn { width: 100%; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .card img, .btn { transition: none; }
+      .card:hover, .btn:hover, .card:hover img { transform: none; }
+    }
+
+  </style>
+
+  <noscript>
+    <style>
+      .topnav .icon { display: none !important; }
+      .topnav > a, .topnav > .dropdown { display: block !important; width: 100%; }
+      .dropdown-content { display: block !important; position: static; }
+    </style>
+  </noscript>
+</head>
+
+<body class="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- NAVBAR -->
+  <header class="site-header">
+    <nav class="topnav" id="myTopnav" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Baeshake Cafe, home">Bae<span>shake</span></a>
+      <button type="button" class="icon" id="menuBtn" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false" aria-controls="myTopnav">&#9776;</button>
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <div class="dropdown" id="orderDropdown">
+        <button type="button" class="dropbtn" id="orderBtn" onclick="toggleDropdown()" aria-expanded="false" aria-haspopup="true">Order &#9662;</button>
+        <div class="dropdown-content">
+          <a href="digitalmenu.html">Digital Menu</a>
+          <a href="order.html">How to Order</a>
+        </div>
+      </div>
+      <a href="promotions.html">Promotions</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero-full" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="badge">Halal Korean café</p>
+        <h1 id="hero-title">Baeshake Cafe Sungai Petani</h1>
+        <p>Korean comfort food and desserts. Come for the sundubu jjigae, stay for the banana pudding.</p>
+        <p class="hero-hours">Open every day, 12 pm – 10 pm</p>
+        <div class="btn-row">
+          <a class="btn" href="digitalmenu.html">Order now</a>
+          <a class="btn btn-ghost" href="order.html">How to order</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOTIONS -->
+    <section class="promo-banner" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="promo-head">
+          <h2 id="promo-title">Promotions</h2>
+          <a class="btn btn-light" href="promotions.html">See all promotions</a>
+        </div>
+        <ul class="promo-list">
+          <li>
+            <strong>Weekday Lunch Set</strong>
+            <span>Sundubu jjigae with fried seaweed rolls and an iced drink</span>
+          </li>
+          <li>
+            <strong>15% off Tteokbokki Sharing Bundle</strong>
+            <span>1 tteokbokki and 2 Baeshake drinks</span>
+          </li>
+          <li>
+            <strong>10% off Student Promo</strong>
+            <span>Show your valid student card</span>
+          </li>
+        </ul>
+        <p class="promo-note">Sample promotions created for an IMD318 student project. Not actual offers from Baeshake Cafe.</p>
+      </div>
+    </section>
+
+    <!-- VISIT US TODAY -->
+    <section class="section section-white" aria-labelledby="info-title">
+      <div class="container">
+        <h2 id="info-title">Visit us today</h2>
+        <dl class="info-strip">
+          <div><dt>Hours</dt><dd>Every day, 12 pm – 10 pm</dd></div>
+          <div><dt>Google rating</dt><dd>4.8 from 648 reviews</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+60179010955">+60 17-901 0955</a></dd></div>
+          <div><dt>Halal</dt><dd>Korean-inspired menu for everyone</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CUSTOMER FAVOURITES -->
+    <section class="section" aria-labelledby="dishes-title">
+      <div class="container">
+        <h2 id="dishes-title">Customer favourites</h2>
+        <div class="card-grid">
+          <!-- card 1 -->
+          <article class="card">
+            <img src="images/Krimy rabokki.jpeg" width="600" height="450" loading="lazy"
+                 alt="A white bowl of rice cakes and ramyeon noodles in a creamy orange sauce with half an egg" />
+            <div class="card-body"><h3>Krimy Rabokki</h3></div>
+          </article>
+          <!-- card 2 -->
+          <article class="card">
+            <img src="images/Yeobo platter.jpeg" width="600" height="450" loading="lazy"
+                 alt="A sharing tray with spicy ramyeon, fried chicken and fries topped with a fried egg" />
+            <div class="card-body"><h3>Yeobo platter</h3></div>
+          </article>
+          <!-- card 3 -->
+          <article class="card">
+            <img src="images/Real matcha.jpeg" width="600" height="450" loading="lazy"
+                 alt="A tall glass of iced green matcha milk" />
+            <div class="card-body"><h3>Real Matcha</h3></div>
+          </article>
+          <!-- card 4 -->
+          <article class="card">
+            <img src="images/sundubu.jpeg" width="600" height="450" loading="lazy"
+                 alt="A black stone pot of red tofu stew with beef, enoki mushrooms and spring onion" />
+            <div class="card-body"><h3>Beef Sundubu Jjigae</h3></div>
+          </article>
+        </div>
+        <div class="btn-row"><a class="btn" href="digitalmenu.html">Open the digital menu</a></div>
+      </div>
+    </section>
+
+    <!-- FIND US -->
+    <section class="section section-white" aria-labelledby="find-title">
+      <div class="container">
+        <h2 id="find-title">Find us</h2>
+        <div class="table-wrap">
+          <table>
+            <caption class="muted" style="text-align:left; padding-bottom:8px;">Baeshake Cafe Sungai Petani</caption>
+            <tbody>
+              <tr><th scope="row">Address</th><td>18, Jalan Dewa, Taman Pekan Baru, 08000 Sungai Petani, Kedah</td></tr>
+              <tr><th scope="row">Hours</th><td>Every day, 12 pm – 10 pm</td></tr>
+              <tr><th scope="row">Phone</th><td><a href="tel:+60179010955">+60 17-901 0955</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Baeshake%20Cafe%2C%2018%2C%20Jalan%20Dewa%2C%20Taman%20Pekan%20Baru%2C%2008000%20Sungai%20Petani%2C%20Kedah" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn btn-outline" href="about.html">Read our story</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Baeshake Cafe Sungai Petani</h2>
+          <p>Halal Korean café serving comfort food and desserts.<br />18, Jalan Dewa, Taman Pekan Baru, 08000 Sungai Petani, Kedah.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="digitalmenu.html">Digital Menu</a></li>
+            <li><a href="order.html">How to Order</a></li>
+            <li><a href="promotions.html">Promotions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open daily</h2>
+          <p>12 pm – 10 pm</p>
+          <p><a href="https://www.instagram.com/baeshake.cafe/" target="_blank" rel="noopener">@baeshake.cafe on Instagram</a></p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <p>IMD318 student group project. This is not the official Baeshake Cafe website.</p>
+        <p>Content is based on the public information at <a href="https://baeshake.com/" target="_blank" rel="noopener">baeshake.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+    <!-- SCRIPT -->
+  <script>
+    // Hamburger menu (mobile)
+    function toggleMenu() {
+      var nav = document.getElementById("myTopnav");
+      var open = nav.classList.toggle("responsive");
+      document.getElementById("menuBtn").setAttribute("aria-expanded", open);
+    }
+
+    // "Order" dropdown
+    function toggleDropdown() {
+      var drop = document.getElementById("orderDropdown");
+      var open = drop.classList.toggle("show");
+      document.getElementById("orderBtn").setAttribute("aria-expanded", open);
+    }
+
+    // Close dropdown when clicking elsewhere
+    window.addEventListener("click", function (e) {
+      var drop = document.getElementById("orderDropdown");
+      if (drop && !drop.contains(e.target)) {
+        drop.classList.remove("show");
+        document.getElementById("orderBtn").setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Close dropdown with Esc
+    document.addEventListener("keydown", function (e) {
+      var drop = document.getElementById("orderDropdown");
+      if (e.key === "Escape" && drop && drop.classList.contains("show")) {
+        drop.classList.remove("show");
+        document.getElementById("orderBtn").setAttribute("aria-expanded", "false");
+        document.getElementById("orderBtn").focus();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Baeshake Cafe Sungai Petani, a halal Korean-inspired café in Kedah." />
+  <title>Baeshake Cafe Sungai Petani | About Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    :root {
+      --bg-cream: #fcf9f5;
+      --bg-white: #ffffff;
+      --accent: #c84b31;
+      --accent-hover: #a73a23;
+      --ink-dark: #23201e;
+      --ink-muted: #5c5552;
+      --border-soft: #ead8d3;
+      --shadow-soft: 0 10px 28px rgba(35, 32, 30, 0.06);
+    }
+  </style>
+  <noscript>
+    <style>
+      .topnav .icon { display: none !important; }
+      .topnav > a, .topnav > .dropdown { display: block !important; width: 100%; }
+      .dropdown-content { display: block !important; position: static; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="topnav" id="myTopnav" aria-label="Main navigation">
+      <a href="index.html" class="logo" aria-label="Baeshake Cafe, home">Bae<span>shake</span></a>
+      <button type="button" class="icon" id="menuBtn" onclick="toggleMenu()" aria-label="Toggle menu" aria-expanded="false" aria-controls="myTopnav">&#9776;</button>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active" aria-current="page">About</a>
+      <div class="dropdown" id="orderDropdown">
+        <button type="button" class="dropbtn" id="orderBtn" onclick="toggleDropdown()" aria-expanded="false" aria-haspopup="true">Order &#9662;</button>
+        <div class="dropdown-content">
+          <a href="digitalmenu.html">Digital Menu</a>
+          <a href="order.html">How to Order</a>
+        </div>
+      </div>
+      <a href="promotions.html">Promotions</a>
+      <a href="contact.html">Contact Us</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-banner" aria-labelledby="about-title">
+      <div class="container">
+        <h1 id="about-title">About Baeshake</h1>
+        <p class="muted">Korean comfort food in Sungai Petani, Kedah.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="story-title">
+      <div class="container split">
+        <div>
+          <h2 id="story-title">A Korean-inspired café</h2>
+          <p>Baeshake is a Korean-inspired café. The menu includes sundubu jjigae, kimchi jjigae and ramyeon, with banana pudding as the signature dessert.</p>
+          <p>Our Sungai Petani café is halal and open every day from 12 pm to 10 pm.</p>
+          <blockquote>
+            <p>Perfect place for catch-ups, solo time, and Korean food cravings.</p>
+            <footer>Guest review on Google Maps</footer>
+          </blockquote>
+        </div>
+        <figure style="margin:0">
+          <img src="images/about-cafe.jpg" width="800" height="600" loading="lazy"
+               alt="White room with track lights, a white table and four rattan-backed chairs" />
+          <figcaption class="caption">Inside Baeshake Sungai Petani</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-white" aria-labelledby="offer-title">
+      <div class="container">
+        <h2 id="offer-title">What you will find here</h2>
+        <ul class="values">
+          <li><strong>Hot stews</strong>Sundubu jjigae and kimchi jjigae, served in black stone pots.</li>
+          <li><strong>Rice cakes and noodles</strong>Tteokbokki, rabokki and ramyeon in rich red sauces.</li>
+          <li><strong>Fried favourites</strong>Glazed chicken and pan-fried dumplings.</li>
+          <li><strong>Desserts and drinks</strong>Banana pudding, bingsu and cold drinks in pink-label cups.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="visit-title">
+      <div class="container">
+        <h2 id="visit-title">Visit Baeshake Sungai Petani</h2>
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-body">
+              <h3>Address</h3>
+              <p>18, Jalan Dewa, Taman Pekan Baru, 08000 Sungai Petani, Kedah</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3>Opening hours</h3>
+              <p>Every day, 12 pm – 10 pm</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-body">
+              <h3>Phone</h3>
+              <p><a href="tel:+60179010955">+60 17-901 0955</a></p>
+              <p>Google rating 4.8 from 648 reviews.</p>
+            </div>
+          </article>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href="contact.html">Contact us</a>
+          <a class="btn btn-outline" href="how-to-order.html">How to order</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>Baeshake Cafe Sungai Petani</h2>
+          <p>Halal Korean café serving comfort food and desserts.<br />18, Jalan Dewa, Taman Pekan Baru, 08000 Sungai Petani, Kedah.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Digital Menu</a></li>
+            <li><a href="how-to-order.html">How to Order</a></li>
+            <li><a href="promotions.html">Promotions</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open daily</h2>
+          <p>12 pm – 10 pm</p>
+          <p><a href="https://www.instagram.com/baeshake.cafe/" target="_blank" rel="noopener">@baeshake.cafe on Instagram</a></p>
+        </div>
+      </div>
+      <div class="footer-note">
+        <p>IMD318 student group project. This is not the official Baeshake Cafe website.</p>
+        <p>Content is based on the public information at <a href="https://baeshake.com/" target="_blank" rel="noopener">baeshake.com</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js">
+  <script src="navigationbar.js"></script>
+
+  </script>
+</body>
+</html>

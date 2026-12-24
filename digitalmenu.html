@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaeShake Cafe | Menu & Order</title>  <style>
+    :root {
+      --bg: #fcf9f5;
+      --card: #ffffff;
+      --primary: #23201e;
+      --accent: #c84b31;
+      --accent-hover: #a73a23;
+      --accent-light: #fbeae6;
+      --text: #23201e;
+      --muted: #5c5552;
+      --border: #ead8d3;
+      --shadow-soft: 0 10px 28px rgba(35, 32, 30, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Verdana, Geneva, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
+
+    /* Header */
+    header {
+      background: var(--card); border-bottom: 1px solid var(--border);
+      padding: 16px 24px; display: flex; justify-content: space-between;
+      align-items: center; position: sticky; top: 0; z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.5px; color: var(--text); }
+    .brand-icon { background: var(--accent); color: #fff; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; }
+    .cart-btn {
+      background: var(--primary); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 999px; font-weight: 600; cursor: pointer; display: flex; gap: 8px; align-items: center;
+      transition: background 0.15s;
+    }
+    .cart-btn:hover { background: var(--accent); }
+
+    /* Hero */
+    .hero { max-width: 1050px; margin: 28px auto 20px; padding: 0 20px; }
+    .hero small { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+    .hero h1 { font-size: 2rem; margin: 6px 0; color: var(--text); }
+    .hero p { color: var(--muted); margin-bottom: 16px; }
+
+    /* Toggle */
+    .toggle-group { display: inline-flex; background: #f3eae4; padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
+    .toggle-btn {
+      border: none; background: transparent; padding: 8px 18px; border-radius: 999px;
+      font-weight: 600; cursor: pointer; color: var(--muted); transition: all 0.15s;
+    }
+    .toggle-btn.active { background: var(--card); color: var(--text); box-shadow: var(--shadow-soft); }
+
+    /* Controls */
+    .controls { max-width: 1050px; margin: 0 auto 20px; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
+    .search-sort { display: flex; gap: 12px; flex-wrap: wrap; }
+    .search-sort input, .search-sort select {
+      padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--card); color: var(--text); font-size: 0.95rem;
+    }
+    .search-sort input:focus, .search-sort select:focus { outline: 2px solid var(--accent-light); border-color: var(--accent); }
+    .search-sort input { flex: 1; min-width: 220px; }
+
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; font-weight: 500;
+      transition: all 0.15s;
+    }
+    .cat-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Menu Grid & Image Styling */
+    .menu-section { max-width: 1050px; margin: 0 auto; padding: 0 20px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: var(--shadow-soft);
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-img-wrap { position: relative; width: 100%; height: 165px; background: #f3eae4; }
+    .card-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 10px; left: 10px; background: var(--accent); color: #fff;
+      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 4px; color: var(--text); }
+    .card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--text); }
+    .add-mini {
+      background: var(--accent-light); color: var(--accent); border: none;
+      padding: 6px 12px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .add-mini:hover { background: var(--accent); color: #fff; }
+
+    /* Sticky Bottom Bar */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary); color: #fff;
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; z-index: 20;
+    }
+    .bottom-bar button {
+      background: var(--accent); color: #fff; border: none; padding: 10px 18px;
+      border-radius: 10px; font-weight: 700; cursor: pointer; transition: background 0.15s;
+    }
+    .bottom-bar button:hover { background: var(--accent-hover); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(35, 32, 30, 0.55); display: none;
+      place-items: center; padding: 20px; z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--card); width: 100%; max-width: 440px; border-radius: 16px;
+      padding: 24px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+    .modal-img { width: 100%; height: 210px; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+    .primary-btn {
+      width: 100%; background: var(--accent); color: #fff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 12px;
+      transition: background 0.15s;
+    }
+    .primary-btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .primary-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--bg); color: var(--text);
+    }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 10px; }
+    .cart-thumb { width: 48px; height: 48px; border-radius: 8px; object-fit: cover; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-controls button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
+    .notice { background: var(--accent-light); color: var(--accent-hover); padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 14px; }
+    .success-icon { font-size: 3rem; color: #16a34a; text-align: center; margin-bottom: 8px; }
+    .receipt-box { background: var(--bg); padding: 12px; border-radius: 8px; font-size: 0.9rem; margin: 12px 0; line-height: 1.6; border: 1px solid var(--border); }
+  
+    .sub-categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 4px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .sub-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+
+    .sub-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .sub-btn.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+	
+	.addons-box {
+      margin: 14px 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .addons-box h4 {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .addon-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .addon-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      margin-right: 8px;
+      width: 16px;
+      height: 16px;
+    }
+    .modal-qty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+	
+	/* Main Navigation */
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links li {
+      position: relative;
+    }
+    .nav-links > li > a {
+      display: inline-block;
+      padding: 8px 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 999px;
+      transition: background 0.15s, color 0.15s;
+    }
+ 
+    .nav-links > li > a.active,
+    .nav-links > li:hover > a {
+      background: var(--accent);
+      color: #ffffff;
+    }
+   
+    .dropdown::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      height: 12px;
+    }
+    /* Kotak Dropdown Putih */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 8px;
+      background: var(--card);
+      min-width: 185px;
+      border-radius: 14px;
+      padding: 8px 0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      list-style: none;
+      z-index: 200;
+    }
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 9px 18px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .dropdown-menu li a:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+	 .dropdown::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 12px;
+  }
+  
+h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; }
+.nav-links > li > a { font-size: 16px; font-weight: 400; }
+.dropdown-menu li a { font-size: 16px; }
+
+/* tap on phone opens dropdown too */
+.dropdown:focus-within .dropdown-menu { display: block; }
+
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+  .nav-links { order: 3; width: 100%; flex-wrap: wrap; justify-content: center; }
+  .nav-links > li > a { font-size: 14px; padding: 6px 12px; }
+  }
+
+  </style>
+
+</head>
+<body>
+  
+<header>
+    <div class="brand">
+      <div class="brand-icon">♧</div>
+      <div>
+        <div>BAESHAKE CAFE</div>
+        <small style="color: var(--muted); font-weight: 500;">MENU &amp; ONLINE ORDER</small>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li class="dropdown">
+        <a href="#" class="active">Order &#9662;</a>
+        <ul class="dropdown-menu">
+          <li><a href="digitalmenu.html">Digital Menu</a></li>
+          <li><a href="order.html">How to Order</a></li>
+        </ul>
+      </li>
+      <li><a href="promotions.html">Promotions</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button class="cart-btn" id="btn-open-history" style="background:#fff; color:var(--text); border:1px solid var(--border);">
+        History (<span id="history-count">0</span>)
+      </button>
+      <button class="cart-btn" id="btn-open-cart">
+        My Order <span id="header-count">0</span>
+      </button>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <small>BAESHAKE CAFE</small>
+    <h1>Find your favourite.</h1>
+    <p>Explore the menu and make your order with ease.</p>
+    <div class="toggle-group">
+      <button class="toggle-btn active" id="btn-delivery">Delivery</button>
+      <button class="toggle-btn" id="btn-pickup">Pickup</button>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-sort">
+      <input type="text" id="search-input" placeholder="⌕ Search menu..." />
+      <select id="sort-select">
+        <option value="featured">Featured</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+        <option value="az">Name: A to Z</option>
+      </select>
+    </div>
+
+    <div class="categories" id="category-tabs">
+      <button class="cat-btn active" data-cat="All">✦ All Menu</button>
+	  <button class="cat-btn" data-cat="Promo">🔥 Promo</button>
+      <button class="cat-btn" data-cat="Best Seller">🏷 Best Seller</button>
+      <button class="cat-btn" data-cat="Food">🍲 Food</button>
+      <button class="cat-btn" data-cat="Drinks">🥤 Drinks</button>
+    </div>
+	
+	<!-- Sub-category Row (Hidden by default) -->
+<div class="sub-categories" id="food-sub-tabs" style="display: none;">
+  <button class="sub-btn active" data-sub="All Food">Semua Food</button>
+  <button class="sub-btn" data-sub="Tteokbokki">Tteokbokki</button>
+  <button class="sub-btn" data-sub="K-wing Craze">K-wing Craze</button>
+  <button class="sub-btn" data-sub="Korean Signature">Korean Signature</button>
+  <button class="sub-btn" data-sub="Ramyeon">Ramyeon</button>
+  <button class="sub-btn" data-sub="Korean Stews">Korean Stews</button>
+  <button class="sub-btn" data-sub="Jjajang">Jjajang</button>
+  <button class="sub-btn" data-sub="Bap Series">Bap Series</button>
+  <button class="sub-btn" data-sub="Bowl of Jeong">Bowl of Jeong</button>
+  <button class="sub-btn" data-sub="Cheesy Sarang">Cheesy Sarang</button>
+  <button class="sub-btn" data-sub="Kanshik">Kanshik</button>
+  <button class="sub-btn" data-sub="Samgyetang">Samgyetang</button>
+</div>
+  
+  
+	<!-- Drinks Sub-category Row (Hidden by default) -->
+<div class="sub-categories" id="drink-sub-tabs" style="display: none;">
+  <button class="sub-btn active" data-sub="All Drinks">Semua Drinks</button>
+  <button class="sub-btn" data-sub="Coffee & Latte">Coffee & Latte</button>
+  <button class="sub-btn" data-sub="Matcha">Matcha</button>
+  <button class="sub-btn" data-sub="Refreshing Ade">Refreshing Ade</button>
+  <button class="sub-btn" data-sub="Smoothie Delights">Smoothie Delights</button>
+  <button class="sub-btn" data-sub="Frappe">Frappe</button>
+  <button class="sub-btn" data-sub="Non Coffee">Non Coffee</button>
+</div>
+  </section>
+
+  <section class="menu-section">
+    <div class="section-header">
+      <h2 id="menu-heading">All Menu</h2>
+      <span style="font-size: 0.9rem; color: var(--muted);">Minimum order <strong>RM10.00</strong></span>
+    </div>
+    <div class="grid" id="menu-grid"></div>
+  </section>
+
+  <div class="bottom-bar">
+    <span id="bottom-status">Add items to start your order</span>
+    <button id="btn-bottom-cart">View Order · <span id="bottom-total">RM0.00</span></button>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div class="modal-backdrop" id="product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Product details</h2>
+        <button class="close-btn" data-close="product-modal">×</button>
+      </div>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cart-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>My Order</h2>
+        <button class="close-btn" data-close="cart-modal">×</button>
+      </div>
+      <div id="cart-items"></div>
+
+     <!-- Promo Code Section -->
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);">
+        <label style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Promo Code</label>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="promo-input" placeholder="Contoh: BAESHAKE10" style="flex: 1; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; text-transform: uppercase;" />
+          <button type="button" id="btn-apply-promo" style="background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 600; cursor: pointer;">Apply</button>
+        </div>
+        <p id="promo-msg" style="font-size: 0.8rem; margin-top: 5px;"></p>
+      </div>
+
+      <!-- Paparan Subtotal, Diskaun & Total -->
+      <div style="margin-top: 12px; font-size: 0.9rem; color: var(--muted); display: flex; justify-content: space-between;">
+        <span>Subtotal</span>
+        <span id="cart-subtotal">RM0.00</span>
+      </div>
+      <div id="discount-row" style="margin-top: 4px; font-size: 0.9rem; color: #16a34a; display: none; justify-content: space-between;">
+        <span>Discount (<span id="applied-code-label"></span>)</span>
+        <span id="cart-discount">-RM0.00</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-top:8px; font-size: 1.05rem;">
+        <span>Total</span>
+        <span id="cart-total">RM0.00</span>
+      </div>
+
+      <p id="min-order-warning" style="color:#dc2626; font-size:0.85rem; margin-top:6px; display:none;">
+        Minimum order is RM10.00 to checkout.
+      </p>
+      <button class="primary-btn" id="checkout-btn">Continue to Checkout</button>
+      <button type="button" id="btn-cancel-order" style="width: 100%; background: transparent; color: #dc2626; border: 1px solid #dc2626; padding: 10px; border-radius: 10px; font-weight: 700; margin-top: 8px; cursor: pointer;">
+        Cancel Order
+      </button>
+    </div>
+  </div>
+
+   <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Checkout</h2>
+        <button class="close-btn" data-close="checkout-modal">×</button>
+      </div>
+      <div class="notice">
+        Please verify your order details before placing your order.
+      </div>
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" id="cust-name" placeholder="Enter your name" />
+      </div>
+      <div class="form-group">
+        <label>Phone number</label>
+        <input type="tel" id="cust-phone" placeholder="e.g. 012-3456789" />
+      </div>
+      <div class="form-group">
+        <label>Order method</label>
+        <select id="checkout-method">
+          <option value="Delivery">Delivery</option>
+          <option value="Pickup">Pickup</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Delivery address / pickup note</label>
+        <textarea id="cust-address" rows="2" placeholder="Enter address or pickup time"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Order note (optional)</label>
+        <input type="text" id="cust-note" placeholder="Less ice, extra spicy, etc." />
+      </div>
+      <button class="primary-btn" id="btn-place-order">Place Order</button>
+    </div>
+  </div>
+
+  <!-- Success Modal (Order Proof Receipt) -->
+  <div class="modal-backdrop" id="success-modal">
+    <div class="modal" style="text-align:center;">
+      <div class="success-icon">✓</div>
+      <h2>Order Confirmed!</h2>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:6px;">
+        Please save or show this receipt at the counter as proof of your order.
+      </p>
+      <div class="receipt-box" id="order-receipt" style="text-align:left; border:1.5px dashed var(--accent); background:#fffaf5;"></div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="primary-btn" id="btn-print-receipt" style="background:#1e293b; flex:1;">Print / Save PDF</button>
+        <button class="primary-btn" id="btn-reset" style="flex:1;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order History Modal -->
+  <div class="modal-backdrop" id="history-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Order History (Order Proof)</h2>
+        <button class="close-btn" data-close="history-modal">×</button>
+      </div>
+      <div id="history-list" style="max-height:380px; overflow-y:auto; margin-top:10px;">
+        <p style="color:var(--muted);">No order records yet.</p>
+      </div>
+      <button class="primary-btn" id="btn-clear-history" style="background:#dc2626; margin-top:12px;">Clear History</button>
+    </div>
+  </div>
+
+  <script>
+    var menuData = [
+	  { id: 101, name: "Weekday Lunch Set", category: "Food", subCategory: "Korean Stews", bestSeller: false, isPromo: true, price: 35.80, img: "images/Weekday Lunch Set.jpg", desc: "Sundubu Jjigae, Rice, Kimchi, Gimmari & Iced Peach Tea. (Use code: BAELUNCH for RM24.90)" },
+      { id: 102, name: "K-Street Feast (1 Pax)", category: "Food", subCategory: "Tteokbokki", bestSeller: false, isPromo: true, price: 46.60, img: "images/K-Street Feast (1 Pax).jpg", desc: "Spicy Rabokki, 6pcs Fried Dumplings & Iced Peach Tea. (Use code: BAEFEAST15 for 15% OFF)" },
+      { id: 103, name: "Student Special Set", category: "Food", subCategory: "K-wing Craze", bestSeller: false, isPromo: true, price: 24.90, img: "images/Student Special Set.jpg", desc: "Korean Glazed Chicken, Seasoned Fries & Iced Peach Tea. (Use code: STUDENT10 - Pickup & show valid student ID at counter)" },
+      { id: 1, name: "Krimy Rabokki", category: "Food", subCategory: "Tteokbokki", bestSeller: true, price: 21.80, img: "images/Krimy Rabokki.jpg", desc: "Chewy rice cakes and ramyeon noodles simmered in a rich, creamy, and mildly spicy Korean sauce." },
+      { id: 2, name: "Yeobo platter", category: "Food", subCategory: "Ramyeon", bestSeller: true, price: 46.00, img: "images/Yeobo platter.jpg", desc: "Generous sharing platter featuring spicy ramyeon, crispy Korean fried chicken, and savory street snacks." },
+      { id: 3, name: "Real Matcha", category: "Drinks", subCategory: "Matcha", bestSeller: true, price: 13.00, img: "images/Real Matcha.jpg", desc: "Authentic, earthy Japanese Uji matcha whisked smoothly with chilled fresh milk." },
+      { id: 4, name: "Beef Sundubu Jjigae", category: "Food", subCategory: "Korean Stews", bestSeller: true, price: 26.80, img: "images/Beef Sundubu Jjigae.jpg", desc: "Bubbling spicy soft tofu stew with tender beef slices and egg, served with steamed rice and kimchi." },
+      { id: 5, name: "Beef Kimchi Jjigae", category: "Food", subCategory: "Korean Stews", bestSeller: false, price: 25.80, img: "images/Beef Kimchi Jjigae.jpg", desc: "Hearty and tangy aged kimchi stew cooked with sliced beef and tofu, served with steamed rice." },
+      { id: 6, name: "Chicken Kimchi Jjigae", category: "Food", subCategory: "Korean Stews", bestSeller: false, price: 24.80, img: "images/Chicken Kimchi Jjigae.jpg", desc: "Savory and spicy fermented kimchi stew simmered with tender chicken chunks, served with rice." },
+      { id: 7, name: "Chicken Sundubu Jjigae", category: "Food", subCategory: "Korean Stews", bestSeller: false, price: 25.80, img: "images/Chicken Sundubu Jjigae.jpg", desc: "Silky soft tofu stew in a rich spicy broth with tender chicken and egg, served with rice and kimchi." },
+      { id: 9, name: "Ramyeon Sunny Pop", category: "Food", subCategory: "Ramyeon", bestSeller: false, price: 19.90, img: "images/Ramyeon Sunny Pop.jpg", desc: "Springy Korean stir-fried ramyeon topped with crispy popcorn chicken and a sunny-side-up egg." },
+      { id: 10, name: "Snowy Mukbang Platter", category: "Food", subCategory: "Ramyeon", bestSeller: false, price: 27.80, img: "images/Snowy Mukbang Platter.jpg", desc: "Feast platter loaded with Korean ramyeon, cheesy fried snacks, and crispy bites dusted in cheese powder." },
+      { id: 11, name: "Kanshik Platter", category: "Food", subCategory: "Ramyeon", bestSeller: false, price: 46.00, img: "images/Kanshik Platter.jpg", desc: "Ultimate Korean street food combo with ramyeon, tteokbokki, crispy dumplings, and fried seaweed rolls." },
+      { id: 12, name: "Jjajangbap", category: "Food", subCategory: "Jjajang", bestSeller: false, price: 18.80, img: "images/Jjajangbap.jpg", desc: "Steamed white rice topped with savory Korean black bean sauce, diced chicken, vegetables, and fried egg." },
+      { id: 13, name: "Jjajangmyeon", category: "Food", subCategory: "Jjajang", bestSeller: false, price: 18.80, img: "images/Jjajangmyeon.jpg", desc: "Chewy wheat noodles smothered in rich, savory roasted black bean sauce with diced meat and onions." },
+      { id: 14, name: "Cheesy Tteokbokki", category: "Food", subCategory: "Tteokbokki", bestSeller: false, price: 17.80, img: "images/Cheesy Tteokbokki.jpg", desc: "Soft rice cakes and fish cakes in sweet-spicy gochujang sauce, topped with melted mozzarella cheese." },
+      { id: 15, name: "Classic Tteokbokki", category: "Food", subCategory: "Tteokbokki", bestSeller: false, price: 16.80, img: "images/Classic Tteokbokki.jpg", desc: "Traditional Korean street-style chewy rice cakes and fish cakes glazed in sweet and spicy red chili sauce." },
+      { id: 16, name: "Rose Tteokbokki", category: "Food", subCategory: "Tteokbokki", bestSeller: false, price: 19.80, img: "images/Rose Tteokbokki.jpg", desc: "Chewy rice cakes and sausages coated in a velvety blend of spicy gochujang and rich cream sauce." },
+      { id: 17, name: "Spicy Rabokki", category: "Food", subCategory: "Tteokbokki", bestSeller: false, price: 21.80, img: "images/Spicy Rabokki.jpg", desc: "Fiery combination of Korean ramyeon noodles, chewy rice cakes, and fish cakes in bold spicy sauce." },
+      { id: 18, name: "Ciwi Bap Soy Garlic", category: "Food", subCategory: "Bap Series", bestSeller: false, price: 18.80, img: "images/Ciwi Bap Soy Garlic.jpg", desc: "Warm steamed rice bowl topped with crispy chicken glazed in sweet and savory soy garlic sauce." },
+      { id: 19, name: "Ciwi Bap Spicy", category: "Food", subCategory: "Bap Series", bestSeller: false, price: 18.80, img: "images/Ciwi Bap Spicy.jpg", desc: "Steamed rice bowl loaded with crispy fried chicken coated in bold, spicy Korean chili glaze." },
+      { id: 20, name: "Creamy Buttermilk Chicken", category: "Food", subCategory: "Bap Series", bestSeller: false, price: 18.80, img: "images/Creamy Buttermilk Chicken.jpg", desc: "Crispy golden chicken bites drenched in rich, fragrant creamy buttermilk sauce over steamed rice." },
+      { id: 21, name: "Kimchiz Bap Ciwi", category: "Food", subCategory: "Bap Series", bestSeller: false, price: 18.80, img: "images/Kimchiz Bap Ciwi.jpg", desc: "Flavorful kimchi fried rice topped with crispy chicken, melted cheese, and a sunny-side-up egg." },
+      { id: 22, name: "Beef Ramyeon Soup", category: "Food", subCategory: "Bowl of Jeong", bestSeller: false, price: 23.00, img: "images/Beef Ramyeon Soup.jpg", desc: "Hot and spicy Korean noodle soup served with tender sliced beef, vegetables, and egg." },
+      { id: 23, name: "Cheese Ramyeon Soup", category: "Food", subCategory: "Bowl of Jeong", bestSeller: false, price: 17.90, img: "images/Cheese Ramyeon Soup.jpg", desc: "Comforting spicy Korean ramyeon soup enriched with a slice of creamy melted cheddar cheese." },
+      { id: 24, name: "Chicken Ramyeon Soup", category: "Food", subCategory: "Bowl of Jeong", bestSeller: false, price: 22.00, img: "images/Chicken Ramyeon Soup.jpg", desc: "Steaming bowl of spicy Korean ramyeon noodles served with tender chicken pieces and egg." },
+      { id: 25, name: "Classic Ramyeon Soup", category: "Food", subCategory: "Bowl of Jeong", bestSeller: false, price: 16.90, img: "images/Classic Ramyeon Soup.jpg", desc: "Authentic Korean spicy noodle soup cooked with egg, scallions, and chewy ramyeon noodles." },
+      { id: 26, name: "Kimchi Ramyeon Soup", category: "Food", subCategory: "Bowl of Jeong", bestSeller: false, price: 17.90, img: "images/Kimchi Ramyeon Soup.jpg", desc: "Tangy and spicy Korean noodle soup simmered with aged kimchi, tofu, and egg." },
+      { id: 27, name: "Snowy Fries Soy Garlic", category: "Food", subCategory: "Cheesy Sarang", bestSeller: false, price: 16.80, img: "images/Snowy Fries Soy Garlic.jpg", desc: "Crispy golden french fries tossed in savory soy garlic glaze and dusted with sweet cheese seasoning." },
+      { id: 28, name: "Snowy Fries Spicy", category: "Food", subCategory: "Cheesy Sarang", bestSeller: false, price: 16.80, img: "images/Snowy Fries Spicy.jpg", desc: "Crunchy fries coated in spicy seasoning and rich snowy cheese powder for a bold kick." },
+      { id: 29, name: "Snowy Cheeseball", category: "Food", subCategory: "Cheesy Sarang", bestSeller: false, price: 18.80, img: "images/Snowy Cheeseball.jpg", desc: "Crispy, chewy golden dough balls filled with gooey mozzarella cheese and dusted in snowy cheese powder." },
+      { id: 30, name: "Chicken Mandu", category: "Food", subCategory: "Kanshik", bestSeller: false, price: 15.80, img: "images/Chicken Mandu.jpg", desc: "Crispy pan-fried Korean dumplings stuffed with juicy minced chicken and vegetables, served with dipping sauce." },
+      { id: 31, name: "Gimari Set", category: "Food", subCategory: "Kanshik", bestSeller: false, price: 15.80, img: "images/Gimari Set.jpg", desc: "Crunchy deep-fried glass noodles wrapped in roasted seaweed sheets, a classic Korean street snack." },
+      { id: 32, name: "Twigim set", category: "Food", subCategory: "Kanshik", bestSeller: false, price: 15.80, img: "images/Twigim set.jpg", desc: "Assorted crispy Korean tempura platter featuring fried dumplings, seaweed rolls, and savory bites." },
+      { id: 33, name: "K-wing Creamy Onion", category: "Food", subCategory: "K-wing Craze", bestSeller: false, price: 21.90, img: "images/K-wing Creamy Onion.jpg", desc: "Crunchy Korean fried chicken wings topped with sweet, tangy white creamy onion sauce and sliced onions." },
+      { id: 34, name: "K-wing Korean Spicy", category: "Food", subCategory: "K-wing Craze", bestSeller: false, price: 21.90, img: "images/K-wing Korean Spicy.jpg", desc: "Double-fried crispy chicken wings coated in a fiery, sweet, and savory Korean red chili glaze." },
+      { id: 35, name: "K-wing Soy Garlic", category: "Food", subCategory: "K-wing Craze", bestSeller: false, price: 21.90, img: "images/K-wing Soy Garlic.jpg", desc: "Crispy golden Korean chicken wings brushed with aromatic, sweet, and savory soy garlic glaze." },
+      { id: 36, name: "K-wing Yangnyeom", category: "Food", subCategory: "K-wing Craze", bestSeller: false, price: 21.90, img: "images/K-wing Yangnyeom.jpg", desc: "Classic sticky Korean fried chicken wings tossed in sweet, garlicky, and mildly spicy yangnyeom sauce." },
+      { id: 37, name: "Beef Bulgogi Set", category: "Food", subCategory: "Korean Signature", bestSeller: false, price: 23.90, img: "images/Beef Bulgogi Set.jpg", desc: "Tender marinated sweet-savory grilled beef slices with onions, served with steamed rice and kimchi." },
+      { id: 38, name: "Dakgalbi Set", category: "Food", subCategory: "Korean Signature", bestSeller: false, price: 22.90, img: "images/Dakgalbi Set.jpg", desc: "Spicy stir-fried marinated chicken with cabbage and rice cakes, served with steamed rice and kimchi." },
+      { id: 39, name: "Samgyetang", category: "Food", subCategory: "Samgyetang", bestSeller: false, price: 27.90, img: "images/Samgyetang.jpg", desc: "Nourishing traditional Korean ginseng chicken soup slow-simmered with herbs, jujube, and glutinous rice." },
+      { id: 40, name: "Spicy samgyetang", category: "Food", subCategory: "Samgyetang", bestSeller: false, price: 28.90, img: "images/Spicy samgyetang.jpg", desc: "A bold, spicy twist on classic Korean ginseng chicken soup infused with aromatic herbs and chili." },
+      { id: 41, name: "Ddalgi Uyu (Strawberry Milk)", category: "Drinks", subCategory: "Non Coffee", bestSeller: false, price: 12.90, img: "images/Ddalgi Uyu (Strawberry Milk).jpg", desc: "Korean-style fresh chilled milk layered with house-made sweet chunky strawberry compote." },
+      { id: 42, name: "Einspanner Matcha", category: "Drinks", subCategory: "Matcha", bestSeller: false, price: 15.70, img: "images/Einspanner Matcha.jpg", desc: "Iced Uji matcha latte crowned with a thick, velvety layer of sweet vanilla cream foam." },
+      { id: 43, name: "Einspanner Mocha", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 15.70, img: "images/Einspanner Mocha.jpg", desc: "Rich iced chocolate espresso latte topped with lush, lightly sweetened whipped cream." },
+      { id: 44, name: "Pomegranate", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Pomegranate.jpg", desc: "Chilled sparkling fruit ade bursting with sweet and tangy ruby pomegranate flavor." },
+      { id: 45, name: "Peach Tea", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Peach Tea.jpg", desc: "Refreshing brewed black tea infused with sweet, fragrant ripe peach syrup over ice." },
+      { id: 46, name: "Passionfruit Hallabong", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Passionfruit Hallabong.jpg", desc: "Zesty sparkling ade blending tropical passionfruit with sweet Jeju Hallabong mandarin." },
+      { id: 47, name: "Kiwi Sparkle", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Kiwi Sparkle.jpg", desc: "Crisp and fizzy sparkling drink crafted with tangy green kiwi puree over ice." },
+      { id: 48, name: "Honey hallabong", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Honey hallabong.jpg", desc: "Soothing and citrusy Korean Jeju mandarin citrus drink sweetened with golden honey." },
+      { id: 49, name: "Grapefruit", category: "Drinks", subCategory: "Refreshing Ade", bestSeller: false, price: 9.00, img: "images/Grapefruit.jpg", desc: "Bright, tangy, and slightly bitter pink grapefruit sparkling ade served ice-cold." },
+      { id: 50, name: "Artisan Chocolate", category: "Drinks", subCategory: "Non Coffee", bestSeller: false, price: 12.90, img: "images/Artisan Chocolate.jpg", desc: "Velvety, rich dark cocoa blended with creamy fresh milk for a classic chocolate indulgence." },
+      { id: 51, name: "Biscoff Caramel", category: "Drinks", subCategory: "Non Coffee", bestSeller: false, price: 12.90, img: "images/Biscoff Caramel.jpg", desc: "Creamy milk beverage swirled with caramelized Lotus Biscoff spread and crushed biscuit crumbs." },
+      { id: 52, name: "Dragon Smoothie", category: "Drinks", subCategory: "Smoothie Delights", bestSeller: false, price: 14.80, img: "images/Dragon Smoothie.jpg", desc: "Vibrant and refreshing ice-blended smoothie made with sweet red dragon fruit." },
+      { id: 53, name: "Ddalgi Smoothie", category: "Drinks", subCategory: "Smoothie Delights", bestSeller: false, price: 14.80, img: "images/Ddalgi Smoothie.jpg", desc: "Thick, creamy ice-blended strawberry yogurt smoothie bursting with fruity sweetness." },
+      { id: 54, name: "Americano", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 9.00, img: "images/Americano.jpg", desc: "Smooth, bold double-shot espresso poured over chilled water and ice." },
+      { id: 55, name: "Biscaramel Latte", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 14.70, img: "images/Biscaramel Latte.jpg", desc: "Signature espresso latte infused with Lotus Biscoff caramel flavor and topped with biscuit crumbs." },
+      { id: 56, name: "Einspanner Latte", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 15.70, img: "images/Einspanner Latte.jpg", desc: "Classic Viennese-style iced coffee topped with a thick, sweet cream cap." },
+      { id: 57, name: "Latte", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 11.90, img: "images/Latte.jpg", desc: "Balanced and creamy espresso poured over fresh chilled milk." },
+      { id: 58, name: "Vanilla Bean Latte", category: "Drinks", subCategory: "Coffee & Latte", bestSeller: false, price: 12.90, img: "images/Vanilla Bean Latte.jpg", desc: "Smooth espresso latte lightly sweetened with aromatic Madagascar vanilla bean syrup." },
+      { id: 59, name: "Matcha Banana Pudding", category: "Drinks", subCategory: "Matcha", bestSeller: false, price: 16.90, img: "images/Matcha Banana Pudding.jpg", desc: "Earthy iced matcha latte layered with creamy, sweet banana pudding foam." },
+      { id: 60, name: "Rasberry Matcha", category: "Drinks", subCategory: "Matcha", bestSeller: false, price: 15.00, img: "images/Rasberry Matcha.jpg", desc: "Vibrant layered drink pairing tangy-sweet raspberry puree with smooth Uji matcha milk." },
+      { id: 61, name: "Strawberry Matcha", category: "Drinks", subCategory: "Matcha", bestSeller: false, price: 15.00, img: "images/Strawberry Matcha.jpg", desc: "Refreshing iced Uji matcha latte layered over sweet house-made strawberry puree." },
+      { id: 62, name: "Biscoff cream frappe", category: "Drinks", subCategory: "Frappe", bestSeller: false, price: 12.50, img: "images/Biscoff cream frappe.jpg", desc: "Rich ice-blended Lotus Biscoff milkshake topped with whipped cream and caramel drizzle." },
+      { id: 63, name: "Double choco frappe", category: "Drinks", subCategory: "Frappe", bestSeller: false, price: 12.50, img: "images/Double choco frappe.jpg", desc: "Decadent ice-blended dark chocolate frappe loaded with chocolate chips and whipped cream." },
+      { id: 64, name: "Minty chip frappe", category: "Drinks", subCategory: "Frappe", bestSeller: false, price: 12.50, img: "images/Minty chip frappe.jpg", desc: "Cool and refreshing mint ice-blended frappe studded with crunchy dark chocolate chips." },
+      { id: 65, name: "Strawberry frappe", category: "Drinks", subCategory: "Frappe", bestSeller: false, price: 12.50, img: "images/Strawberry frappe.jpg", desc: "Sweet, creamy ice-blended strawberry milk frappe crowned with fluffy whipped cream." }
+	];
+	
+	
+    var addonsBySubCategory = {
+      "Tteokbokki": [
+        { name: "Extra Mozzarella Cheese", price: 3.50 },
+        { name: "Extra Ramyeon Noodle", price: 3.00 },
+        { name: "Boiled Egg", price: 1.50 },
+        { name: "Kimchi", price: 3.00 }
+      ],
+      "Ramyeon": [
+        { name: "Extra Mozzarella Cheese", price: 3.50 },
+        { name: "Extra Ramyeon Noodle", price: 3.00 },
+        { name: "Kimchi", price: 3.00 }
+      ],
+      "Korean Stews": [
+        { name: "Extra White Rice", price: 2.50 },
+        { name: "Extra Kimchi", price: 3.00 },
+        { name: "Extra Beef Slice", price: 6.00 }
+      ],
+      "Korean Signature": [
+        { name: "Extra White Rice", price: 2.50 },
+        { name: "Extra Kimchi", price: 3.00 }
+      ],
+      "Bap Series": [
+        { name: "Sunny Side Up Egg", price: 2.00 },
+        { name: "Extra White Rice", price: 2.50 },
+        { name: "Extra Kimchi", price: 3.00 }
+      ],
+      "Jjajang": [
+        { name: "Sunny Side Up Egg", price: 2.00 },
+        { name: "Extra Kimchi", price: 3.00 }
+      ],
+      "Bowl of Jeong": [
+        { name: "Extra Mozzarella Cheese", price: 3.50 },
+        { name: "Boiled Egg", price: 1.50 },
+        { name: "Kimchi", price: 3.00 }
+      ],
+      "K-wing Craze": [
+        { name: "Extra Cheese Sauce", price: 3.00 },
+        { name: "Kimchi", price: 3.00 }
+      ],
+      "Cheesy Sarang": [
+        { name: "Extra Cheese Sauce", price: 3.00 }
+      ],
+      "Kanshik": [
+        { name: "Extra Cheese Sauce", price: 3.00 },
+        { name: "Kimchi", price: 3.00 }
+      ],
+      "Samgyetang": [
+        { name: "Extra White Rice", price: 2.50 },
+        { name: "Extra Kimchi", price: 3.00 }
+      ],
+      "Coffee & Latte": [
+        { name: "Extra Espresso Shot", price: 2.50 },
+        { name: "Oat Milk", price: 3.00 }
+      ],
+      "Matcha": [
+        { name: "Oat Milk", price: 3.00 }
+      ]
+    };
+	
+	var currentCategory = "All";
+    var currentSubCategory = "All Food";
+    var orderMethod = "Delivery";
+    var cart = new Array();
+	
+   var promoCodes = {
+      "BAELUNCH":   { targetId: 101, type: "fixed_discount", value: 10.90 },
+      "BAEFEAST15": { targetId: 102, type: "percent_item",   value: 15 },
+      "STUDENT10":  { targetId: 103, type: "percent_item",   value: 10 }
+    };
+    var activePromo = null;
+    var modalQty = 1;
+    var activeModalItem = null;
+    var orderHistory = JSON.parse(localStorage.getItem("baeshake_history") || "[]");
+
+    function formatRM(num) { return "RM" + num.toFixed(2); }
+
+    function calculatePromoDiscount() {
+      if (!activePromo) return 0;
+      var rule = promoCodes[activePromo.code];
+      if (!rule) return 0;
+
+      var targetItem = cart.find(function(c) { return c.id === rule.targetId; });
+      if (!targetItem) return 0;
+
+      if (activePromo.code === "STUDENT10" && orderMethod !== "Pickup") return 0;
+
+      if (rule.type === "fixed_discount") {
+        return rule.value * targetItem.qty;
+      } else if (rule.type === "percent_item") {
+        return (targetItem.price * targetItem.qty) * (rule.value / 100);
+      }
+      return 0;
+    }
+
+    function setOrderMethod(method) {
+      orderMethod = method;
+      document.getElementById("btn-delivery").classList.toggle("active", method === "Delivery");
+      document.getElementById("btn-pickup").classList.toggle("active", method === "Pickup");
+      document.getElementById("checkout-method").value = method;
+
+      if (activePromo && activePromo.code === "STUDENT10" && method !== "Pickup") {
+        activePromo = null;
+        var msgEl = document.getElementById("promo-msg");
+        if (msgEl) {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "STUDENT10 was removed because order method changed to Delivery.";
+        }
+      }
+      updateCartUI();
+    }
+
+    function renderMenu() {
+      var search = document.getElementById("search-input").value.toLowerCase();
+      var sort = document.getElementById("sort-select").value;
+      var filtered = menuData.filter(function(item) {
+        var matchesCat = currentCategory === "All" || (currentCategory === "Promo" && item.isPromo) || (currentCategory === "Best Seller" && item.bestSeller) || item.category === currentCategory;
+        var matchesSub = true;
+        if (currentCategory === "Food" && currentSubCategory !== "All Food") {
+          matchesSub = item.subCategory === currentSubCategory;
+        } else if (currentCategory === "Drinks" && currentSubCategory !== "All Drinks") {
+          matchesSub = item.subCategory === currentSubCategory;
+        }
+        return matchesCat && matchesSub && item.name.toLowerCase().includes(search);
+      });
+      if (sort === "low") filtered.sort(function(a, b) { return a.price - b.price; });
+      if (sort === "high") filtered.sort(function(a, b) { return b.price - a.price; });
+      if (sort === "az") filtered.sort(function(a, b) { return a.name.localeCompare(b.name); });
+
+      var html = "";
+      for (var i = 0; i < filtered.length; i++) {
+        var item = filtered[i];
+       var badge = item.isPromo 
+  ? '<span class="badge" style="background:#16a34a;">PROMO</span>' 
+  : (item.bestSeller ? '<span class="badge">Best Seller</span>' : '');
+        html += '<div class="card" data-id="' + item.id + '"><div class="card-img-wrap">' + badge + '<img class="card-img" src="' + item.img + '" alt="' + item.name + '" /></div><div class="card-body"><div><h3>' + item.name + '</h3><p>' + item.desc + '</p></div><div class="card-footer"><span>' + formatRM(item.price) + '</span><button class="add-mini" data-add="' + item.id + '">+ Add</button></div></div></div>';
+      }
+      document.getElementById("menu-grid").innerHTML = html;
+    }
+
+    function openProduct(id) {
+      activeModalItem = menuData.find(function(m) { return m.id === id; });
+      if (!activeModalItem) return;
+      modalQty = 1;
+
+      var addons = addonsBySubCategory[activeModalItem.subCategory] || new Array();
+      var addonsHtml = "";
+      if (addons.length > 0) {
+        addonsHtml += '<div class="addons-box"><h4>Extra Dishes / Add-ons (Optional)</h4>';
+        for (var i = 0; i < addons.length; i++) {
+          addonsHtml += '<label class="addon-row"><span><input type="checkbox" class="addon-check" data-name="' + addons[i].name + '" data-price="' + addons[i].price + '" onchange="updateModalBtnPrice()"> ' + addons[i].name + '</span><span>+' + formatRM(addons[i].price) + '</span></label>';
+        }
+        addonsHtml += '</div>';
+      }
+
+      document.getElementById("product-detail-content").innerHTML = 
+        '<img class="modal-img" src="' + activeModalItem.img + '" />' +
+        '<h3 style="margin-bottom:6px;">' + activeModalItem.name + '</h3>' +
+        '<p style="color:var(--muted); margin-bottom:8px;">' + activeModalItem.desc + '</p>' +
+        '<div style="font-weight:700; color:var(--accent);">' + formatRM(activeModalItem.price) + '</div>' +
+        addonsHtml +
+        '<div class="form-group" style="margin-top:12px;"><label>Special note (optional)</label><input type="text" id="modal-item-note" placeholder="e.g. Less spicy, separate sauce" /></div>' +
+        '<div class="modal-qty-row"><span style="font-weight:600;">Quantity</span><div class="qty-controls"><button type="button" onclick="changeModalQty(-1)">-</button><span id="modal-qty-val" style="font-weight:700;">1</span><button type="button" onclick="changeModalQty(1)">+</button></div></div>' +
+        '<button class="primary-btn" id="modal-add-btn">' + formatRM(activeModalItem.price) + ' - Add to My Order</button>';
+
+      document.getElementById("modal-add-btn").onclick = function() {
+        var selectedAddons = new Array();
+        var addonExtraPrice = 0;
+        var checks = document.querySelectorAll(".addon-check:checked");
+        for (var j = 0; j < checks.length; j++) {
+          selectedAddons.push(checks[j].dataset.name);
+          addonExtraPrice += parseFloat(checks[j].dataset.price);
+        }
+        var note = document.getElementById("modal-item-note").value.trim();
+        addToCartCustom(activeModalItem, modalQty, addonExtraPrice, selectedAddons, note);
+        closeModal("product-modal");
+      };
+
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function changeModalQty(delta) {
+      if (modalQty + delta >= 1) {
+        modalQty += delta;
+        document.getElementById("modal-qty-val").textContent = modalQty;
+        updateModalBtnPrice();
+      }
+    }
+
+    function updateModalBtnPrice() {
+      var addonExtraPrice = 0;
+      var checks = document.querySelectorAll(".addon-check:checked");
+      for (var i = 0; i < checks.length; i++) {
+        addonExtraPrice += parseFloat(checks[i].dataset.price);
+      }
+      var total = (activeModalItem.price + addonExtraPrice) * modalQty;
+      document.getElementById("modal-add-btn").textContent = formatRM(total) + " - Add to My Order";
+    }
+
+    function addToCartCustom(item, qty, addonExtraPrice, selectedAddons, note) {
+      var addonKey = selectedAddons.join(",") + "|" + note;
+      var cartItemId = item.id + "_" + addonKey;
+      var finalUnitPrice = item.price + addonExtraPrice;
+
+      var existing = cart.find(function(c) { return c.cartId === cartItemId; });
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({
+          cartId: cartItemId,
+          id: item.id,
+          name: item.name,
+          price: finalUnitPrice,
+          img: item.img,
+          qty: qty,
+          addons: selectedAddons,
+          note: note
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      var totalQty = 0; 
+      var subtotal = 0;
+      for (var i = 0; i < cart.length; i++) { 
+        totalQty += cart[i].qty; 
+        subtotal += cart[i].price * cart[i].qty; 
+      }
+
+      var discountAmount = calculatePromoDiscount();
+      if (activePromo && discountAmount === 0) {
+        activePromo = null;
+        var msgEl = document.getElementById("promo-msg");
+        if (msgEl) msgEl.textContent = "";
+      }
+
+      var totalPrice = subtotal - discountAmount;
+
+      var subEl = document.getElementById("cart-subtotal");
+      if (subEl) subEl.textContent = formatRM(subtotal);
+
+      var discRow = document.getElementById("discount-row");
+      if (discRow) {
+        if (discountAmount > 0) {
+          discRow.style.display = "flex";
+          document.getElementById("applied-code-label").textContent = activePromo.code;
+          document.getElementById("cart-discount").textContent = "-" + formatRM(discountAmount);
+        } else {
+          discRow.style.display = "none";
+        }
+      }
+
+      document.getElementById("header-count").textContent = totalQty;
+      document.getElementById("bottom-total").textContent = formatRM(totalPrice);
+      document.getElementById("cart-total").textContent = formatRM(totalPrice);
+      document.getElementById("bottom-status").textContent = totalQty > 0 ? totalQty + " item(s) - " + orderMethod : "Add items to start your order";
+
+      var cartContainer = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p style="color:var(--muted);">Your order is empty.</p>';
+      } else {
+        var cHtml = "";
+        for (var j = 0; j < cart.length; j++) {
+          var c = cart[j];
+          var extraText = (c.addons && c.addons.length > 0) ? '<div style="font-size:0.78rem; color:var(--accent);">+ ' + c.addons.join(", ") + '</div>' : '';
+          var noteText = c.note ? '<div style="font-size:0.78rem; color:var(--muted); font-style:italic;">Note: ' + c.note + '</div>' : '';
+          cHtml += '<div class="cart-item">' +
+            '<img class="cart-thumb" src="' + c.img + '" />' +
+            '<div style="flex:1;"><strong>' + c.name + '</strong>' + extraText + noteText +
+            '<div style="font-size:0.85rem; color:var(--muted);">' + formatRM(c.price * c.qty) + '</div></div>' +
+            '<div class="qty-controls">' +
+              '<button type="button" data-dec="' + j + '">-</button>' +
+              '<span>' + c.qty + '</span>' +
+              '<button type="button" data-inc="' + j + '">+</button>' +
+            '</div></div>';
+        }
+        cartContainer.innerHTML = cHtml;
+      }
+
+      var meetsMin = totalPrice >= 10;
+      document.getElementById("checkout-btn").disabled = !meetsMin;
+      document.getElementById("min-order-warning").style.display = (totalPrice > 0 && !meetsMin) ? "block" : "none";
+    }
+
+   
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.getElementById("menu-grid").onclick = function(e) {
+      var addBtn = e.target.closest("[data-add]");
+      if (addBtn) { openProduct(Number(addBtn.dataset.add)); return; }
+      var card = e.target.closest(".card");
+      if (card) openProduct(Number(card.dataset.id));
+    };
+
+    document.getElementById("cart-items").onclick = function(e) {
+      if (e.target.dataset.dec !== undefined) changeQty(Number(e.target.dataset.dec), -1);
+      if (e.target.dataset.inc !== undefined) changeQty(Number(e.target.dataset.inc), 1);
+    };
+
+    document.getElementById("btn-delivery").onclick = function() { setOrderMethod("Delivery"); };
+    document.getElementById("btn-pickup").onclick = function() { setOrderMethod("Pickup"); };
+    document.getElementById("search-input").oninput = renderMenu;
+    document.getElementById("sort-select").onchange = renderMenu;
+
+    var catBtns = document.querySelectorAll(".cat-btn");
+    var foodSubContainer = document.getElementById("food-sub-tabs");
+    var drinkSubContainer = document.getElementById("drink-sub-tabs");
+    var subBtns = document.querySelectorAll(".sub-btn");
+
+    for (var k = 0; k < catBtns.length; k++) {
+      catBtns[k].onclick = function() {
+        currentCategory = this.dataset.cat;
+        for (var x = 0; x < catBtns.length; x++) catBtns[x].classList.remove("active");
+        this.classList.add("active");
+
+        foodSubContainer.style.display = "none";
+        drinkSubContainer.style.display = "none";
+
+        if (currentCategory === "Food") {
+          foodSubContainer.style.display = "flex";
+          currentSubCategory = "All Food";
+          for (var s = 0; s < subBtns.length; s++) subBtns[s].classList.remove("active");
+          foodSubContainer.querySelector(".sub-btn").classList.add("active");
+          document.getElementById("menu-heading").textContent = "Food";
+        } else if (currentCategory === "Drinks") {
+          drinkSubContainer.style.display = "flex";
+          currentSubCategory = "All Drinks";
+          for (var s = 0; s < subBtns.length; s++) subBtns[s].classList.remove("active");
+          drinkSubContainer.querySelector(".sub-btn").classList.add("active");
+          document.getElementById("menu-heading").textContent = "Drinks";
+        } else {
+          currentSubCategory = "All";
+          document.getElementById("menu-heading").textContent = currentCategory === "All" ? "All Menu" : currentCategory;
+        }
+        renderMenu();
+      };
+    }
+
+    for (var j = 0; j < subBtns.length; j++) {
+      subBtns[j].onclick = function() {
+        currentSubCategory = this.dataset.sub;
+        for (var y = 0; y < subBtns.length; y++) subBtns[y].classList.remove("active");
+        this.classList.add("active");
+
+        if (currentSubCategory === "All Food" || currentSubCategory === "All Drinks") {
+          document.getElementById("menu-heading").textContent = currentCategory;
+        } else {
+          document.getElementById("menu-heading").textContent = currentCategory + " · " + currentSubCategory;
+        }
+        renderMenu();
+      };
+    }
+
+    document.getElementById("btn-open-cart").onclick = function() { updateCartUI(); document.getElementById("cart-modal").classList.add("open"); };
+    document.getElementById("btn-bottom-cart").onclick = function() { updateCartUI(); document.getElementById("cart-modal").classList.add("open"); };
+    document.getElementById("checkout-btn").onclick = function() { closeModal("cart-modal"); document.getElementById("checkout-modal").classList.add("open"); };
+
+    var closeBtns = document.querySelectorAll(".close-btn");
+    for (var m = 0; m < closeBtns.length; m++) {
+      closeBtns[m].onclick = function() { closeModal(this.dataset.close); };
+    }
+
+    document.getElementById("btn-place-order").onclick = function() {
+      var name = document.getElementById("cust-name").value.trim();
+      var phone = document.getElementById("cust-phone").value.trim();
+      var method = document.getElementById("checkout-method").value;
+      var address = document.getElementById("cust-address").value.trim();
+      var note = document.getElementById("cust-note").value.trim();
+      if (!name || !phone || !address) { alert("Please enter your full name, phone number, and delivery address/pickup note."); return; }
+
+      if (activePromo && activePromo.code === "STUDENT10" && method !== "Pickup") {
+        alert("STUDENT10 is valid for Pickup orders only (valid Student ID must be presented at the counter).");
+        return;
+      }
+
+      var subtotal = 0; 
+      var itemsArr = new Array();
+      for (var n = 0; n < cart.length; n++) { 
+        subtotal += cart[n].price * cart[n].qty; 
+        var addonLabel = (cart[n].addons && cart[n].addons.length > 0) ? " (+" + cart[n].addons.join(", ") + ")" : "";
+        var noteLabel = cart[n].note ? " [Note: " + cart[n].note + "]" : "";
+        itemsArr.push(cart[n].qty + "x " + cart[n].name + addonLabel + noteLabel); 
+      }
+
+      var discountAmount = calculatePromoDiscount();
+      var total = subtotal - discountAmount;
+
+      var orderId = "BS-" + Math.floor(1000 + Math.random() * 9000);
+      var orderTime = new Date().toLocaleString("en-MY", { dateStyle: "medium", timeStyle: "short" });
+
+      var noteHtml = note ? '<p><strong>Order Note:</strong> ' + note + '</p>' : '';
+      var promoHtml = discountAmount > 0 ? '<p><strong>Promo (' + activePromo.code + '):</strong> -' + formatRM(discountAmount) + '</p>' : '';
+      var studentNote = (activePromo && activePromo.code === "STUDENT10") ? '<p style="color:#dc2626; font-weight:700;">* PRESENT VALID STUDENT ID AT COUNTER UPON PICKUP</p>' : '';
+
+      document.getElementById("order-receipt").innerHTML = 
+        '<div style="border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-bottom:8px; display:flex; justify-content:space-between;">' +
+          '<strong style="color:var(--accent); font-size:1rem;">Order #' + orderId + '</strong>' +
+          '<span style="font-size:0.82rem; color:var(--muted);">' + orderTime + '</span>' +
+        '</div>' +
+        '<p><strong>Customer:</strong> ' + name + ' (' + phone + ')</p>' +
+        '<p><strong>Method:</strong> ' + method + '</p>' +
+        '<p><strong>Address/Note:</strong> ' + address + '</p>' +
+        noteHtml +
+        '<p><strong>Items:</strong> ' + itemsArr.join(", ") + '</p>' +
+        promoHtml +
+        studentNote +
+        '<p style="margin-top:8px; padding-top:8px; border-top:1px solid #e5e7eb; font-size:1.05rem;"><strong>Total:</strong> ' + formatRM(total) + '</p>';
+
+      orderHistory.unshift({
+        orderId: orderId,
+        time: orderTime,
+        customer: name + " (" + phone + ")",
+        method: method,
+        address: address,
+        items: itemsArr.join(", "),
+        promo: discountAmount > 0 ? activePromo.code + " (-" + formatRM(discountAmount) + ")" : "",
+        isStudent: (activePromo && activePromo.code === "STUDENT10"),
+        total: formatRM(total)
+      });
+      localStorage.setItem("baeshake_history", JSON.stringify(orderHistory));
+      updateHistoryCount();
+
+      closeModal("checkout-modal");
+      document.getElementById("success-modal").classList.add("open");
+    };
+
+    document.getElementById("btn-reset").onclick = function() {
+      cart = new Array();
+      activePromo = null;
+      if (document.getElementById("promo-input")) document.getElementById("promo-input").value = "";
+      if (document.getElementById("promo-msg")) document.getElementById("promo-msg").textContent = "";
+      document.getElementById("cust-name").value = "";
+      document.getElementById("cust-phone").value = "";
+      document.getElementById("cust-address").value = "";
+      document.getElementById("cust-note").value = "";
+      updateCartUI();
+      closeModal("success-modal");
+    };
+
+    var cancelOrderBtn = document.getElementById("btn-cancel-order");
+    if (cancelOrderBtn) {
+      cancelOrderBtn.onclick = function() {
+        cart = new Array();
+        activePromo = null;
+        if (document.getElementById("promo-input")) document.getElementById("promo-input").value = "";
+        if (document.getElementById("promo-msg")) document.getElementById("promo-msg").textContent = "";
+        updateCartUI();
+        closeModal("cart-modal");
+      };
+    }
+
+
+     var applyPromoBtn = document.getElementById("btn-apply-promo");
+    if (applyPromoBtn) {
+      applyPromoBtn.onclick = function() {
+        var code = document.getElementById("promo-input").value.trim().toUpperCase();
+        var msgEl = document.getElementById("promo-msg");
+        var rule = promoCodes[code];
+
+        if (!rule) {
+          activePromo = null;
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Invalid promo code.";
+          updateCartUI();
+          return;
+        }
+
+        var hasTargetItem = cart.some(function(c) { return c.id === rule.targetId; });
+        if (!hasTargetItem) {
+          activePromo = null;
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "Please add the matching [PROMO] set to your order first.";
+        } else if (code === "STUDENT10" && orderMethod !== "Pickup") {
+          activePromo = null;
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "STUDENT10 is valid for Pickup only (show Student ID at counter).";
+        } else {
+          activePromo = { code: code };
+          msgEl.style.color = "#16a34a";
+          msgEl.textContent = code === "STUDENT10" 
+            ? "STUDENT10 applied! Please present a valid Student ID at the counter upon pickup." 
+            : "Promo code '" + code + "' applied!";
+        }
+        updateCartUI();
+      };
+    }
+
+    function updateHistoryCount() {
+      var countEl = document.getElementById("history-count");
+      if (countEl) countEl.textContent = orderHistory.length;
+    }
+
+    function renderHistory() {
+      var listEl = document.getElementById("history-list");
+      if (!listEl) return;
+      if (orderHistory.length === 0) {
+        listEl.innerHTML = '<p style="color:var(--muted);">No order records yet.</p>';
+        return;
+      }
+      var hHtml = "";
+      for (var i = 0; i < orderHistory.length; i++) {
+        var h = orderHistory[i];
+        var promoLine = h.promo ? '<div style="font-size:0.8rem; color:#16a34a;"><strong>Promo:</strong> ' + h.promo + '</div>' : '';
+        var studentLine = h.isStudent ? '<div style="font-size:0.8rem; color:#dc2626; font-weight:700;">* Present Valid Student ID at Counter</div>' : '';
+        hHtml += '<div style="border:1.5px dashed var(--accent); border-radius:10px; padding:12px; margin-bottom:10px; background:#fffaf5;">' +
+                   '<div style="display:flex; justify-content:space-between; font-weight:700; color:var(--accent); margin-bottom:4px;">' +
+                     '<span>Order #' + h.orderId + ' (' + h.method + ')</span>' +
+                     '<span>' + h.total + '</span>' +
+                   '</div>' +
+                   '<div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">' + h.time + '</div>' +
+                   '<div style="font-size:0.86rem; margin-bottom:4px;"><strong>Items:</strong> ' + h.items + '</div>' +
+                   promoLine + studentLine +
+                   '<div style="font-size:0.82rem; color:var(--muted);"><strong>Customer:</strong> ' + h.customer + ' · ' + h.address + '</div>' +
+                 '</div>';
+      }
+      listEl.innerHTML = hHtml;
+    }
+
+    var openHistBtn = document.getElementById("btn-open-history");
+    if (openHistBtn) {
+      openHistBtn.onclick = function() {
+        renderHistory();
+        document.getElementById("history-modal").classList.add("open");
+      };
+    }
+
+    var clearHistBtn = document.getElementById("btn-clear-history");
+    if (clearHistBtn) {
+      clearHistBtn.onclick = function() {
+        if (confirm("Clear all order history records?")) {
+          orderHistory = new Array();
+          localStorage.removeItem("baeshake_history");
+          updateHistoryCount();
+          renderHistory();
+        }
+      };
+    }
+
+    var printBtn = document.getElementById("btn-print-receipt");
+    if (printBtn) {
+      printBtn.onclick = function() {
+        window.print();
+      };
+    }
+
+    updateHistoryCount();
+    renderMenu();
+    updateCartUI();
+
+
+
+  </script>
+</body>
+</html>

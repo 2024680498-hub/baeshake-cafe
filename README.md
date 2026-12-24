@@ -1,5 +1,6 @@
+# **BAESHAKE CAFE**
 
-# **Project Purpose**
+## **Project Purpose**
 This project is a multi-page website developed for Baeshake Cafe in Sungai Petani, Kedah, as part of our group project. It presents the cafe's background, menu offerings, ordering process, contact and location details, and promotions, using a consistent visual identity and responsive layout.
 
 ## **Team**
@@ -10,8 +11,8 @@ This project is a multi-page website developed for Baeshake Cafe in Sungai Petan
 - Nurin Aisyah binti Azman (2024237698) - Promotion, Organization and Users
 
 ## **Live-Site Link**
-- 'Live GitHub Pages URL': `https://[your-github-username].github.io/[repository-name]/`
-- 'GitHub Repository URL': `https://github.com/[your-github-username]/[repository-name]/`
+- Live GitHub Pages URL: `https://[your-github-username].github.io/[repository-name]/`
+- GitHub Repository URL: `https://github.com/[your-github-username]/[repository-name]/`
 
 ## **Pages / Features Summary** 
 Introduces Baeshake Cafe and provides a quick overview of the branch, operating hours, and navigation across the site.

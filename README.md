@@ -16,7 +16,7 @@ This project is a multi-page website developed for Baeshake Cafe in Sungai Petan
 
 ## **Pages / Features Summary** 
 Introduces Baeshake Cafe and provides a quick overview of the branch, operating hours, and navigation across the site.
-- index.html & about.html: Highlight the café's story and dine-in atmosphere.
+- index.html & about.html: Highlight the cafe's story and dine-in atmosphere.
 - digitalmenu.html: Showcases signature shakes and food items with clear descriptions and pricing.
 - order.html: Displays guest ratings, customer feedback, and updates/activities.
 - promotions.html: Gives information on discounts and vouchers through an organized table.

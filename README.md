@@ -11,8 +11,8 @@ This project is a multi-page website developed for Baeshake Cafe in Sungai Petan
 - Nurin Aisyah binti Azman (2024237698) - Promotion, Organization and Users
 
 ## **Live-Site Link**
-- Live GitHub Pages URL: `https://[your-github-username].github.io/[repository-name]/`
-- GitHub Repository URL: `https://github.com/[your-github-username]/[repository-name]/`
+- Live GitHub Pages URL: https://[your-github-username].github.io/[repository-name]/
+- GitHub Repository URL: https://github.com/[your-github-username]/[repository-name]/
 
 ## **Pages / Features Summary** 
 Introduces Baeshake Cafe and provides a quick overview of the branch, operating hours, and navigation across the site.
